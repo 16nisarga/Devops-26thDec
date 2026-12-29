@@ -1,3 +1,8 @@
+
+tools {
+    maven 'Maven-3.10'
+    jdk 'JDK21'
+}
 pipeline {
     agent any
 
