@@ -1,10 +1,10 @@
-
-tools {
-    maven 'Maven-3.10'
-    jdk 'JDK21'
-}
 pipeline {
     agent any
+
+    tools {
+        maven 'Maven-3.10'
+        jdk 'JDK21'
+    }
 
     environment {
         DOCKER_IMAGE = '16nisarga/jenkins-java-app'
@@ -17,6 +17,14 @@ pipeline {
             steps {
                 git branch: 'main',
                     url: 'https://github.com/16nisarga/CSE-Program1Devops.git'
+            }
+        }
+
+        stage('Check Java and Maven') {
+            steps {
+                bat 'echo %JAVA_HOME%'
+                bat 'java -version'
+                bat 'mvn -version'
             }
         }
 
