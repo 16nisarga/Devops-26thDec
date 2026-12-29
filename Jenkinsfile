@@ -13,7 +13,7 @@ pipeline {
             }
         }
 
-     stage('SonarQube Analysis') {
+  
     steps {
         echo 'Starting SonarQube analysis'
 
